@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneTap Support - Coming Soon</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b1220;
+            --brand-green: #10B981;
+            --brand-green-dark: #0e9f6e;
+            --brand-blue: #3B82F6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), var(--bg-color) 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.15;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-green {
+            background-color: var(--brand-green);
+            width: 400px;
+            height: 400px;
+            top: -10%;
+            left: -5%;
+        }
+        .blob-blue {
+            background-color: var(--brand-blue);
+            width: 350px;
+            height: 350px;
+            bottom: -5%;
+            right: -5%;
+            animation-delay: -5s;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Header & Brand */
+        header {
+            margin-bottom: 3rem;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .logo-mark {
+            background-color: var(--brand-green);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .brand-name {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Coming Soon Pill */
+        .pill {
+            display: inline-block;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.05);
+            color: var(--brand-green);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        .highlight {
+            color: var(--brand-green);
+        }
+        .tagline {
+            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+        .description {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+            justify-content: center;
+        }
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 80px;
+            backdrop-filter: blur(10px);
+        }
+        .time-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Form */
+        .form-container {
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 3rem;
+        }
+        form {
+            display: flex;
+            gap: 0.5rem;
+            position: relative;
+        }
+        input[type="email"] {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        input[type="email"]:focus {
+            border-color: var(--brand-green);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        button {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background: var(--brand-green);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        button:hover {
+            background: var(--brand-green-dark);
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        #success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--brand-green);
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Feature Chips */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .feature-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .feature-chip:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+        .feature-chip svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--brand-green);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background: transparent;
+            width: 100%;
+            margin-top: auto;
+        }
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover {
+            color: var(--text-main);
+        }
+        .footer-links {
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 30px) scale(1.05); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .countdown { gap: 0.75rem; }
+            .time-block { min-width: 65px; padding: 0.75rem; }
+            .time-value { font-size: 1.5rem; }
+            form { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative background blobs -->
+    <div class="blob blob-green"></div>
+    <div class="blob blob-blue"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="logo-mark" aria-hidden="true">O</div>
+                <span class="brand-name">OneTap Support</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="pill">Coming Soon</div>
+            
+            <h1>Something great is <span class="highlight">coming.</span></h1>
+            <p class="tagline">One-click screen sharing for customer support teams.</p>
+            <p class="description">Send a link. Your customer clicks one button. You see their screen in seconds &mdash; no downloads, no plugins, no account.</p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown" aria-label="Countdown until launch">
+                <div class="time-block">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Email Capture Form -->
+            <div class="form-container">
+                <form id="notify-form" aria-label="Sign up for launch notification">
+                    <input type="email" id="email" placeholder="Enter your work email..." required aria-label="Email address" />
+                    <button type="submit" id="submit-btn">Notify me</button>
+                </form>
+                <div id="success-message" role="alert">
+                    Thanks! We'll let you know the moment we launch.
+                </div>
+            </div>
+
+            <!-- Feature Chips -->
+            <div class="features">
+                <div class="feature-chip">
+                    <!-- Zap icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v8l9-11h-7z" />
+                    </svg>
+                    Under 5 seconds
+                </div>
+                <div class="feature-chip">
+                    <!-- Lock icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    Encrypted by default
+                </div>
+                <div class="feature-chip">
+                    <!-- Cloud off icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M9.912 9.912A3 3 0 0012 15a3 3 0 002.088-.888M21 16.5A5.5 5.5 0 0016.5 11h-1.5A7.5 7.5 0 005.14 7.64M3.707 10.293A5.5 5.5 0 008.5 19.5h8" />
+                    </svg>
+                    No downloads
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 OneTap Support &middot; ontapsupport.com</p>
+        <div class="footer-links">
+            <a href="#" id="mailto-link">Contact us</a>
+            <span aria-hidden="true">&bull;</span>
+            <span>Back soon</span>
+        </div>
+    </footer>
+
+    <!-- Configuration & Logic -->
+    <script>
+        /**
+         * ==========================================
+         * CONFIGURATION CONSTANTS
+         * ==========================================
+         */
+        
+        // Target launch date (Format: "YYYY-MM-DDTHH:MM:SS" or empty "").
+        // If empty or invalid, defaults to 30 days from page load.
+        const LAUNCH_DATE = ""; 
+
+        // Form submission endpoint (e.g., Formspree, Mailchimp URL).
+        // If left empty "", it simulates a successful submission client-side.
+        const NOTIFY_FORM_ACTION = ""; 
+
+        // Support/contact email for the footer link
+        const CONTACT_EMAIL = "hello@ontapsupport.com";
+
+        /**
+         * ==========================================
+         * APP LOGIC
+         * ==========================================
+         */
+
+        // Set up the footer email link
+        document.getElementById('mailto-link').href = `mailto:${CONTACT_EMAIL}`;
+
+        // Setup Countdown Date
+        let countDownDate;
+        if (LAUNCH_DATE) {
+            const parsed = new Date(LAUNCH_DATE).getTime();
+            if (!isNaN(parsed)) {
+                countDownDate = parsed;
+            }
+        }
+        // Fallback to 30 days if empty or invalid
+        if (!countDownDate) {
+            countDownDate = new Date().getTime() + (30 * 24 * 60 * 60 * 1000);
+        }
+
+        // Countdown Timer Logic
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            // Calculations
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Pad with zeroes
+            document.getElementById("days").innerText = String(Math.max(0, days)).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.max(0, hours)).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(Math.max(0, minutes)).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(Math.max(0, seconds)).padStart(2, '0');
+
+            // Handle completion
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+            }
+        }, 1000);
+
+        // Form Submission Logic
+        const form = document.getElementById('notify-form');
+        const successMessage = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            if(!email) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+
+            try {
+                if (NOTIFY_FORM_ACTION) {
+                    // Actual submission to an endpoint
+                    await fetch(NOTIFY_FORM_ACTION, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ email: email })
+                    });
+                } else {
+                    // Simulate network delay for fake client-side success
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                }
+                
+                // Show success
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+            } catch (error) {
+                console.error("Submission failed:", error);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Notify me";
+                // We use a custom alert rather than window.alert to be safe per the rules, but a simple text change is even better
+                successMessage.style.display = 'block';
+                successMessage.style.color = '#ef4444';
+                successMessage.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
+                successMessage.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+                successMessage.innerText = 'Something went wrong. Please try again later.';
+                form.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
